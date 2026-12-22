@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { Card, Empty, Flex, Typography } from "antd";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { App, Card, Empty, Flex, Typography } from "antd";
 import { useState } from "react";
 
 import { usePeriod } from "@/features/period";
@@ -19,7 +19,9 @@ import { StockAndCheck } from "./StockAndCheck";
 import styles from "./summary.module.css";
 import { TopExpenses } from "./TopExpenses";
 
-function Report({ summary, onOpen }: { summary: Schemas["Summary"]; onOpen: OpenBreakdown }) {
+type ReportProps = { summary: Schemas["Summary"]; onOpen: OpenBreakdown; onOpenDay: (date: string) => void };
+
+function Report({ summary, onOpen, onOpenDay }: ReportProps) {
   const { period } = summary;
   const total: Slice = { scope: "все продажи", metrics: summary.totals, filter: period };
   const products = summary.by_product.map(({ product_id, product_name, metrics }) => ({
@@ -57,7 +59,7 @@ function Report({ summary, onOpen }: { summary: Schemas["Summary"]; onOpen: Open
             <TopExpenses total={total} marketplaces={marketplaces} onOpen={onOpen} />
           </div>
           <ProductMarketplaceTable rows={matrix} total={total} onOpen={onOpen} />
-          <DailyProfit days={summary.by_day} />
+          <DailyProfit days={summary.by_day} onOpenDay={onOpenDay} />
         </>
       )}
     </Flex>
@@ -68,10 +70,23 @@ export function SummaryPage() {
   const { period } = usePeriod();
   const summary = useQuery(queries.summary(period));
   const [target, setTarget] = useState<BreakdownTarget | null>(null);
+  const queryClient = useQueryClient();
+  const { message } = App.useApp();
+
+  /** В `by_day` нет расходов и себестоимости, поэтому полный расчёт дня даёт сервер. */
+  function openDay(date: string) {
+    queryClient.fetchQuery(queries.summary({ from: date, to: date })).then(
+      (day) => setTarget({ metric: "profit", scope: formatDate(date), metrics: day.totals, filter: day.period }),
+      (error: Error) => message.error(error.message),
+    );
+  }
+
   return (
     <>
       <Typography.Title level={2}>Сводка</Typography.Title>
-      <QueryState query={summary}>{(data) => <Report summary={data} onOpen={setTarget} />}</QueryState>
+      <QueryState query={summary}>
+        {(data) => <Report summary={data} onOpen={setTarget} onOpenDay={openDay} />}
+      </QueryState>
       <BreakdownDrawer target={target} onClose={() => setTarget(null)} />
     </>
   );

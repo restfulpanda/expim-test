@@ -2,6 +2,8 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import { Button, Empty, Result, Skeleton } from "antd";
 import type { ReactNode } from "react";
 
+import { ApiError } from "@/shared/api/client";
+
 type Props<T> = {
   query: UseQueryResult<T>;
   isEmpty?: (data: T) => boolean;
@@ -17,6 +19,7 @@ export function QueryState<T>({ query, isEmpty, emptyText, children }: Props<T>)
       <Result
         status="error"
         title={query.error.message}
+        subTitle={query.error instanceof ApiError && Object.values(query.error.fields).join(". ")}
         extra={<Button onClick={() => query.refetch()}>Повторить</Button>}
       />
     );

@@ -57,7 +57,7 @@ export function BreakdownDrawer({ target, onClose }: Props) {
     <Drawer
       open={target !== null}
       onClose={onClose}
-      size="min(820px, 100vw)"
+      size="min(920px, 100vw)"
       title={target && `${METRIC_LABELS[target.metric]}: ${target.scope}`}
     >
       {target && <Breakdown target={target} />}

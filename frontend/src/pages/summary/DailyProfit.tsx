@@ -9,8 +9,10 @@ import styles from "./DailyProfit.module.css";
 /** Больше стольких дней — подписи не помещаются, остаются редкие даты и подсказки. */
 const MAX_LABELS = 10;
 
+type Props = { days: Schemas["Summary"]["by_day"]; onOpenDay: (date: string) => void };
+
 /** Столбец прибыли на каждый день с продажами; убыток идёт вниз от нулевой линии. */
-export function DailyProfit({ days }: { days: Schemas["Summary"]["by_day"] }) {
+export function DailyProfit({ days, onOpenDay }: Props) {
   const top = Math.max(0, ...days.map((day) => day.profit));
   const bottom = Math.min(0, ...days.map((day) => day.profit));
   const range = top - bottom || 1;
@@ -26,7 +28,12 @@ export function DailyProfit({ days }: { days: Schemas["Summary"]["by_day"] }) {
           return (
             <li key={date} className={styles.day}>
               <Tooltip title={text}>
-                <div role="img" aria-label={text} tabIndex={0} className={styles.plot}>
+                <button
+                  type="button"
+                  aria-label={`${text}. Показать расчёт`}
+                  className={styles.plot}
+                  onClick={() => onOpenDay(date)}
+                >
                   <div className={styles.zero} style={{ bottom: percent(-bottom) }} />
                   <div
                     className={profit < 0 ? styles.loss : styles.gain}
@@ -34,7 +41,7 @@ export function DailyProfit({ days }: { days: Schemas["Summary"]["by_day"] }) {
                   >
                     {!dense && <span className={styles.value}>{formatMoney(profit)}</span>}
                   </div>
-                </div>
+                </button>
               </Tooltip>
               <span className={styles.date} aria-hidden>
                 {index % step === 0 ? formatDate(date).slice(0, 5) : "\u00a0"}

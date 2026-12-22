@@ -25,7 +25,7 @@ function ProductLots({ product }: { product: Schemas["Stock"]["products"][number
         pagination={false}
         scroll={{ x: "max-content" }}
         dataSource={product.lots}
-        locale={{ emptyText: "Товар распродан" }}
+        locale={{ emptyText: "На эту дату остатка нет" }}
         columns={[
           { title: "Поступление", dataIndex: "received_on", render: formatDate },
           { title: "Пришло, шт.", dataIndex: "qty_received", align: "right" },
