@@ -155,6 +155,8 @@ paths:
       description: |
         Отчёт один и тот же при каждом вызове. Первый вызов создаёт одну продажу, исправляет
         одну задним числом и пропускает два дубля; повторный ничего не меняет.
+        409: `insufficient_stock` — не хватает партий, `unknown_listing` — идентификатор товара
+        не найден. В обоих случаях не сохраняется ничего.
       responses:
         "200":
           description: OK
@@ -202,7 +204,7 @@ components:
           properties:
             code:
               type: string
-              enum: [validation_error, not_found, insufficient_stock, internal_error]
+              enum: [validation_error, not_found, insufficient_stock, unknown_listing, internal_error]
             message: { type: string, description: Готовый текст на русском для пользователя }
             fields:
               type: object
@@ -238,8 +240,11 @@ components:
         margin: { $ref: "#/components/schemas/Margin" }
     Summary:
       type: object
-      required: [period, totals, stock, by_product, by_marketplace, by_product_marketplace, by_day, reconciliation]
+      required: [data_modified, period, totals, stock, by_product, by_marketplace, by_product_marketplace, by_day, reconciliation]
       properties:
+        data_modified:
+          type: boolean
+          description: В базе есть операции сверх демоданных или исправленные операции
         period:
           type: object
           required: [from, to]
