@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { ApiError } from "@/shared/api/client";
 
+import styles from "./QueryState.module.css";
+
 type Props<T> = {
   query: UseQueryResult<T>;
   isEmpty?: (data: T) => boolean;
@@ -13,10 +15,11 @@ type Props<T> = {
 
 /** Загрузка, ошибка с повтором и пустое состояние — одинаково на всех экранах. */
 export function QueryState<T>({ query, isEmpty, emptyText, children }: Props<T>) {
-  if (query.isPending) return <Skeleton active />;
+  if (query.isPending) return <Skeleton active className={styles.state} />;
   if (query.isError) {
     return (
       <Result
+        className={styles.state}
         status="error"
         title={query.error.message}
         subTitle={query.error instanceof ApiError && Object.values(query.error.fields).join(". ")}

@@ -1,40 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
-import { Card, Flex, Table, Typography } from "antd";
 
 import { usePeriod } from "@/features/period";
 import type { Schemas } from "@/shared/api/client";
 import { queries } from "@/shared/api/queries";
 import { formatDate } from "@/shared/lib/format";
 import { formatMoney } from "@/shared/lib/money";
+import { PageBody, PageHead, Section } from "@/shared/ui/Page";
 import { QueryState } from "@/shared/ui/QueryState";
 
-function ProductLots({ product }: { product: Schemas["Stock"]["products"][number] }) {
+import styles from "./StockPage.module.css";
+
+type Product = Schemas["Stock"]["products"][number];
+
+/** Партия как полка: закрашено то, что осталось от пришедшего. */
+function Lot({ lot }: { lot: Product["lots"][number] }) {
   return (
-    <Card
-      variant="borderless"
-      title={product.product_name}
-      extra={
-        <>
-          <strong>{formatMoney(product.value)}</strong>, {product.qty} шт.
-        </>
-      }
-    >
-      <Table
-        size="small"
-        rowKey="receipt_id"
-        pagination={false}
-        scroll={{ x: "max-content" }}
-        dataSource={product.lots}
-        locale={{ emptyText: "На эту дату остатка нет" }}
-        columns={[
-          { title: "Поступление", dataIndex: "received_on", render: formatDate },
-          { title: "Пришло, шт.", dataIndex: "qty_received", align: "right" },
-          { title: "Осталось, шт.", dataIndex: "qty_left", align: "right" },
-          { title: "Цена закупки", dataIndex: "unit_cost", align: "right", render: formatMoney },
-          { title: "Сумма", dataIndex: "value", align: "right", render: formatMoney },
-        ]}
-      />
-    </Card>
+    <li>
+      <span>
+        от <strong>{formatDate(lot.received_on)}</strong>
+      </span>
+      <span className={styles.shelf} aria-hidden>
+        <i style={{ width: `${(lot.qty_left / lot.qty_received) * 100}%` }} />
+      </span>
+      <span>
+        осталось <strong>{lot.qty_left}</strong> из {lot.qty_received} шт.
+      </span>
+      <span>по {formatMoney(lot.unit_cost)}</span>
+      <strong className={styles.value}>{formatMoney(lot.value)}</strong>
+    </li>
   );
 }
 
@@ -42,21 +35,34 @@ export function StockPage() {
   const { period } = usePeriod();
   const stock = useQuery(queries.stock(period.to));
   return (
-    <>
-      <Typography.Title level={2}>Остатки</Typography.Title>
-      <QueryState query={stock} isEmpty={({ products }) => !products.length} emptyText="На эту дату товаров на складе нет">
-        {({ as_of, value, qty, products }) => (
-          <Flex vertical gap="middle">
-            <Typography.Text>
-              На конец дня {formatDate(as_of)}: <strong>{formatMoney(value)}</strong>, {qty} шт. Партии стоят в порядке
-              списания.
-            </Typography.Text>
+    <QueryState query={stock}>
+      {({ as_of, value, qty, products }) => (
+        <>
+          <PageHead
+            title={`В товаре ${formatMoney(value)}`}
+            lead={`${qty} шт. на конец дня ${formatDate(as_of)}. Партии стоят в том порядке, в котором уйдут в продажу.`}
+          />
+          <PageBody>
             {products.map((product) => (
-              <ProductLots key={product.product_id} product={product} />
+              <Section
+                key={product.product_id}
+                title={product.product_name}
+                note={`${formatMoney(product.value)}, ${product.qty} шт.`}
+              >
+                {product.lots.length === 0 ? (
+                  <p>На эту дату остатка нет.</p>
+                ) : (
+                  <ol className={styles.lots}>
+                    {product.lots.map((lot) => (
+                      <Lot key={lot.receipt_id} lot={lot} />
+                    ))}
+                  </ol>
+                )}
+              </Section>
             ))}
-          </Flex>
-        )}
-      </QueryState>
-    </>
+          </PageBody>
+        </>
+      )}
+    </QueryState>
   );
 }

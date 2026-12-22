@@ -21,29 +21,29 @@
   background: none;
   border: 0;
   cursor: pointer;
-  height: 120px;
+  height: 160px;
   margin-bottom: 24px;
 }
 
 .zero {
   position: absolute;
   inset-inline: 0;
-  border-top: 1px solid var(--ant-color-border);
+  border-top: 1px solid var(--ink);
 }
 
 .gain,
 .loss {
   position: absolute;
   left: 50%;
-  width: min(24px, calc(100% - 2px));
-  background: var(--ant-color-primary);
-  border-radius: 4px 4px 0 0;
+  width: min(56px, calc(100% - 2px));
+  background: var(--money-profit);
+  border-radius: 2px 2px 0 0;
   transform: translateX(-50%);
 }
 
 .loss {
-  background: var(--ant-color-error);
-  border-radius: 0 0 4px 4px;
+  background: var(--money-loss);
+  border-radius: 0 0 2px 2px;
 }
 
 .plot:hover .gain,
@@ -65,6 +65,6 @@
 }
 
 .date {
-  color: var(--ant-color-text-secondary);
+  color: var(--ink-soft);
   white-space: nowrap;
 }

@@ -1,8 +1,8 @@
-import { Card, Table, type TableColumnsType } from "antd";
+import { Table, type TableColumnsType } from "antd";
 
 import { METRIC_LABELS } from "@/shared/api/labels";
 
-import { MetricAmount, type OpenBreakdown, type Slice } from "./MetricAmount";
+import { MetricAmount, type OpenBreakdown, ProfitTag, type Slice } from "./MetricAmount";
 
 export type MatrixRow = Slice & { product: string; marketplace: string };
 
@@ -19,11 +19,15 @@ export function ProductMarketplaceTable({ rows, total, onOpen }: Props) {
       title: METRIC_LABELS[metric],
       key: metric,
       align: "right" as const,
-      render: (_: unknown, row: MatrixRow) => <MetricAmount metric={metric} slice={row} onOpen={onOpen} />,
+      render: (_: unknown, row: MatrixRow) =>
+        metric === "profit" ? (
+          <ProfitTag slice={row} onOpen={onOpen} />
+        ) : (
+          <MetricAmount metric={metric} slice={row} onOpen={onOpen} />
+        ),
     })),
   ];
   return (
-    <Card variant="borderless" title="Товары по площадкам">
       <Table<MatrixRow>
         size="small"
         rowKey="scope"
@@ -41,12 +45,15 @@ export function ProductMarketplaceTable({ rows, total, onOpen }: Props) {
             </Table.Summary.Cell>
             {METRICS.map((metric, index) => (
               <Table.Summary.Cell key={metric} index={index + 3} align="right">
-                <MetricAmount metric={metric} slice={total} onOpen={onOpen} />
+                {metric === "profit" ? (
+                  <ProfitTag slice={total} onOpen={onOpen} />
+                ) : (
+                  <MetricAmount metric={metric} slice={total} onOpen={onOpen} />
+                )}
               </Table.Summary.Cell>
             ))}
           </Table.Summary.Row>
         )}
       />
-    </Card>
   );
 }

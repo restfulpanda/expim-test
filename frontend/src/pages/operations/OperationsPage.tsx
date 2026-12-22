@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Card, Flex, Modal, Select, Tabs, Typography } from "antd";
+import { Flex, Modal, Select, Tabs } from "antd";
 import { useState } from "react";
 
 import { ResetDemoButton, SyncDemoButton, SyncResult } from "@/features/demo";
@@ -10,6 +10,7 @@ import { SalesTable } from "@/features/sales";
 import type { Schemas } from "@/shared/api/client";
 import { MARKETPLACE_LABELS } from "@/shared/api/labels";
 import { queries } from "@/shared/api/queries";
+import { PageBody, PageHead } from "@/shared/ui/Page";
 import { QueryState } from "@/shared/ui/QueryState";
 
 const MARKETPLACES = Object.entries(MARKETPLACE_LABELS).map(([value, label]) => ({
@@ -30,16 +31,8 @@ export function OperationsPage() {
 
   return (
     <>
-      <Flex wrap justify="space-between" align="center" gap="small" style={{ marginBottom: 16 }}>
-        <Typography.Title level={2} style={{ margin: 0 }}>
-          Операции
-        </Typography.Title>
-        <Flex wrap gap="small">
-          <SyncDemoButton onSynced={setSyncResult} />
-          <ResetDemoButton onReset={() => setSyncResult(null)} />
-        </Flex>
-      </Flex>
-      <Card variant="borderless">
+      <PageHead title="Операции" lead="Продажи и поступления, из которых сложены все показатели." />
+      <PageBody>
         <Flex wrap gap="small">
           <Select
             allowClear
@@ -61,6 +54,10 @@ export function OperationsPage() {
               options={MARKETPLACES}
             />
           )}
+          <Flex wrap gap="small" style={{ marginInlineStart: "auto" }}>
+            <SyncDemoButton onSynced={setSyncResult} />
+            <ResetDemoButton onReset={() => setSyncResult(null)} />
+          </Flex>
         </Flex>
         <Tabs
           activeKey={tab}
@@ -92,7 +89,7 @@ export function OperationsPage() {
             },
           ]}
         />
-      </Card>
+      </PageBody>
       <Modal
         open={syncResult !== null}
         title="Отчёты Ozon и WB загружены"

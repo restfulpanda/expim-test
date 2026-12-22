@@ -1,55 +1,44 @@
-import { Card, Flex, Progress, Typography } from "antd";
-
 import type { BreakdownMetric } from "@/features/sales";
 import { METRIC_LABELS } from "@/shared/api/labels";
 
 import { MetricAmount, type OpenBreakdown, type Slice } from "./MetricAmount";
+import styles from "./summary.module.css";
 
 type Line = { label: string; metric: Exclude<BreakdownMetric, "margin">; slice: Slice };
+type Props = { total: Slice; places: Slice[]; onOpen: OpenBreakdown };
 
 /** Полоса сравнивает строку с самой большой в своей группе. */
-function Lines({ lines, onOpen }: { lines: Line[]; onOpen: OpenBreakdown }) {
-  const sorted = lines.toSorted((a, b) => b.slice.metrics[b.metric] - a.slice.metrics[a.metric]);
-  const top = sorted[0] ? sorted[0].slice.metrics[sorted[0].metric] : 0;
-  return sorted.map(({ label, metric, slice }) => (
-    <div key={label}>
-      <Flex justify="space-between" align="center">
-        <Typography.Text>{label}</Typography.Text>
-        <MetricAmount metric={metric} slice={slice} onOpen={onOpen} />
-      </Flex>
-      <Progress
-        aria-hidden
-        percent={top ? (slice.metrics[metric] / top) * 100 : 0}
-        showInfo={false}
-        size="small"
-        status="normal"
-        style={{ display: "block", lineHeight: 1 }}
-      />
+function Ranking({ title, lines, onOpen }: { title: string; lines: Line[]; onOpen: OpenBreakdown }) {
+  const amount = ({ slice, metric }: Line) => slice.metrics[metric];
+  const sorted = lines.toSorted((a, b) => amount(b) - amount(a));
+  const top = sorted[0] ? amount(sorted[0]) : 0;
+  return (
+    <div>
+      <h3>{title}</h3>
+      <ol className={styles.ranking}>
+        {sorted.map((line) => (
+          <li key={line.label}>
+            <span>{line.label}</span>
+            <MetricAmount metric={line.metric} slice={line.slice} onOpen={onOpen} />
+            <i aria-hidden data-part={line.metric} style={{ width: `${top ? (amount(line) / top) * 100 : 0}%` }} />
+          </li>
+        ))}
+      </ol>
     </div>
-  ));
+  );
 }
 
-type Props = { total: Slice; marketplaces: Slice[]; onOpen: OpenBreakdown };
-
-export function TopExpenses({ total, marketplaces, onOpen }: Props) {
+export function TopExpenses({ total, places, onOpen }: Props) {
   const kinds = (["commission", "logistics", "ads"] as const).map((metric) => ({
     label: METRIC_LABELS[metric],
     metric,
     slice: total,
   }));
-  const places = marketplaces.map((slice) => ({ label: slice.scope, metric: "expenses" as const, slice }));
+  const pairs = places.map((slice) => ({ label: slice.scope, metric: "expenses" as const, slice }));
   return (
-    <Card variant="borderless" title="Где самые высокие расходы">
-      <Flex gap="large">
-        <Flex vertical flex={1} gap="small">
-          <Typography.Text type="secondary">По видам</Typography.Text>
-          <Lines lines={kinds} onOpen={onOpen} />
-        </Flex>
-        <Flex vertical flex={1} gap="small">
-          <Typography.Text type="secondary">По площадкам</Typography.Text>
-          <Lines lines={places} onOpen={onOpen} />
-        </Flex>
-      </Flex>
-    </Card>
+    <div className={styles.columns}>
+      <Ranking title="По видам" lines={kinds} onOpen={onOpen} />
+      <Ranking title="По товарам на площадках" lines={pairs} onOpen={onOpen} />
+    </div>
   );
 }

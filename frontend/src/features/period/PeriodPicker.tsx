@@ -12,9 +12,9 @@ export function PeriodPicker() {
     <Flex gap="small">
       <DatePicker.RangePicker
         aria-label="Период"
-        format="DD.MM.YYYY"
+        format={["DD.MM.YY", "DD.MM.YYYY"]}
         allowClear={false}
-        placeholder={["Начало", "Конец"]}
+        placeholder={["Всё время", ""]}
         value={[toDay(period.from), toDay(period.to)]}
         onChange={(range) =>
           setPeriod({
@@ -23,9 +23,7 @@ export function PeriodPicker() {
           })
         }
       />
-      <Button aria-pressed={isAllTime} disabled={isAllTime} onClick={() => setPeriod({})}>
-        Всё время
-      </Button>
+      {!isAllTime && <Button onClick={() => setPeriod({})}>Всё время</Button>}
     </Flex>
   );
 }

@@ -1,6 +1,10 @@
-/* Drawer и Modal рисуются вне Layout, поэтому ровные цифры задаются на body. */
+/* Drawer и Modal рисуются вне разметки страницы, поэтому ровные цифры задаются на body. */
 body {
   margin: 0;
+  color: var(--ink);
+  font-family: "Onest Variable", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -21,5 +25,14 @@ h2.ant-typography {
   .ant-picker-dropdown {
     max-height: 100vh;
     overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

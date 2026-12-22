@@ -24,7 +24,7 @@ export function AddOperation({ onSaved }: { onSaved: (impact: Schemas["Impact"])
           onClick: ({ key }) => setKind(key as keyof typeof MODALS),
         }}
       >
-        <Button type="primary">Добавить</Button>
+        <Button>Добавить операцию</Button>
       </Dropdown>
       {OpenModal && (
         <OpenModal

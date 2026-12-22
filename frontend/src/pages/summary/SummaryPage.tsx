@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { App, Card, Empty, Flex, Typography } from "antd";
+import { App } from "antd";
 import { useState } from "react";
 
 import { usePeriod } from "@/features/period";
@@ -8,14 +8,16 @@ import type { Schemas } from "@/shared/api/client";
 import { MARKETPLACE_LABELS } from "@/shared/api/labels";
 import { queries } from "@/shared/api/queries";
 import { formatDate } from "@/shared/lib/format";
+import { PageBody, PageHead, Section } from "@/shared/ui/Page";
 import { QueryState } from "@/shared/ui/QueryState";
 
 import { DailyProfit } from "./DailyProfit";
-import { KeyMetrics } from "./KeyMetrics";
-import type { OpenBreakdown, Slice } from "./MetricAmount";
+import { Marketplaces } from "./Marketplaces";
+import { MetricAmount, type OpenBreakdown, type Slice } from "./MetricAmount";
+import { MoneySplit, SplitLegend } from "./MoneySplit";
 import { ProductMarketplaceTable } from "./ProductMarketplaceTable";
-import { ProductProfit } from "./ProductProfit";
-import { StockAndCheck } from "./StockAndCheck";
+import { Products } from "./Products";
+import { StockMoney } from "./StockMoney";
 import styles from "./summary.module.css";
 import { TopExpenses } from "./TopExpenses";
 
@@ -41,28 +43,64 @@ function Report({ summary, onOpen, onOpenDay }: ReportProps) {
     metrics,
     filter: { ...period, product_id, marketplace },
   }));
+  const { profit } = summary.totals;
   return (
-    <Flex vertical gap="middle">
-      <Typography.Text type="secondary">
-        {formatDate(period.from)} – {formatDate(period.to)}. Нажмите на сумму, чтобы увидеть расчёт.
-      </Typography.Text>
-      <KeyMetrics slice={total} onOpen={onOpen} />
-      <StockAndCheck summary={summary} />
-      {matrix.length === 0 ? (
-        <Card variant="borderless">
-          <Empty description="За этот период продаж нет. Выберите другие даты или «Всё время»." />
-        </Card>
-      ) : (
-        <>
-          <div className={styles.columns}>
-            <ProductProfit slices={products} onOpen={onOpen} />
-            <TopExpenses total={total} marketplaces={marketplaces} onOpen={onOpen} />
-          </div>
-          <ProductMarketplaceTable rows={matrix} total={total} onOpen={onOpen} />
-          <DailyProfit days={summary.by_day} onOpenDay={onOpenDay} />
-        </>
-      )}
-    </Flex>
+    <>
+      <PageHead
+        title={
+          <>
+            {profit < 0 ? "Убыток" : "Прибыль"}{" "}
+            <span className={profit < 0 ? styles.headlineLoss : styles.headline}>
+              <MetricAmount metric="profit" slice={total} onOpen={onOpen} />
+            </span>
+          </>
+        }
+        lead={
+          <>
+            {formatDate(period.from)} – {formatDate(period.to)}, маржа{" "}
+            <MetricAmount metric="margin" slice={total} onOpen={onOpen} />. Лента показывает, на что ушла выручка. Любая
+            сумма раскрывается до партий закупки.
+          </>
+        }
+      >
+        <div className={styles.head}>
+          <MoneySplit slice={total} size="large" onOpen={onOpen} />
+          <SplitLegend slice={total} onOpen={onOpen} />
+        </div>
+      </PageHead>
+      <PageBody>
+        {matrix.length === 0 ? (
+          <Section title="Продаж за этот период нет">
+            <p>Выберите другие даты или «Всё время» в шапке.</p>
+          </Section>
+        ) : (
+          <>
+            <Section title="Что остаётся с каждой площадки" note="Длина ленты — выручка площадки, масштаб общий.">
+              <Marketplaces slices={marketplaces} onOpen={onOpen} />
+            </Section>
+            <Section title="Какие товары приносят прибыль">
+              <Products slices={products} onOpen={onOpen} />
+            </Section>
+            <Section title="Где самые высокие расходы">
+              <TopExpenses total={total} places={matrix} onOpen={onOpen} />
+            </Section>
+          </>
+        )}
+        <Section title="Сколько денег в остатках">
+          <StockMoney summary={summary} />
+        </Section>
+        {matrix.length > 0 && (
+          <>
+            <Section title="Прибыль по дням с продажами">
+              <DailyProfit days={summary.by_day} onOpenDay={onOpenDay} />
+            </Section>
+            <Section title="Все показатели: товар и площадка">
+              <ProductMarketplaceTable rows={matrix} total={total} onOpen={onOpen} />
+            </Section>
+          </>
+        )}
+      </PageBody>
+    </>
   );
 }
 
@@ -83,7 +121,6 @@ export function SummaryPage() {
 
   return (
     <>
-      <Typography.Title level={2}>Сводка</Typography.Title>
       <QueryState query={summary}>
         {(data) => <Report summary={data} onOpen={setTarget} onOpenDay={openDay} />}
       </QueryState>

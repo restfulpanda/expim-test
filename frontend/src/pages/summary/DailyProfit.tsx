@@ -1,4 +1,4 @@
-import { Card, Tooltip } from "antd";
+import { Tooltip } from "antd";
 
 import type { Schemas } from "@/shared/api/client";
 import { formatDate } from "@/shared/lib/format";
@@ -21,7 +21,6 @@ export function DailyProfit({ days, onOpenDay }: Props) {
   const step = Math.ceil(days.length / MAX_LABELS);
 
   return (
-    <Card variant="borderless" title="Прибыль по дням с продажами">
       <ol className={styles.chart}>
         {days.map(({ date, revenue, profit }, index) => {
           const text = `${formatDate(date)}: прибыль ${formatMoney(profit)}, выручка ${formatMoney(revenue)}`;
@@ -50,6 +49,5 @@ export function DailyProfit({ days, onOpenDay }: Props) {
           );
         })}
       </ol>
-    </Card>
   );
 }
