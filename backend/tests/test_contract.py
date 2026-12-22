@@ -244,10 +244,11 @@ def test_sync_unknown_listing_changes_nothing(client, check, settings):
     assert facts(settings) == before
 
 
-def test_other_site_cannot_change_data(client, settings):
+@pytest.mark.parametrize("site", ["cross-site", "same-site"])
+def test_other_site_cannot_change_data(client, settings, site):
     client.post("/api/receipts", json=BACKDATED)
     before = facts(settings)
-    response = client.post("/api/demo/reset", headers={"Sec-Fetch-Site": "cross-site"})
+    response = client.post("/api/demo/reset", headers={"Sec-Fetch-Site": site})
     assert (response.status_code, response.json()["error"]["fields"]) == (403, {})
     assert facts(settings) == before
     own = client.post("/api/demo/reset", headers={"Sec-Fetch-Site": "same-origin"})

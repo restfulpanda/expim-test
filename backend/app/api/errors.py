@@ -86,7 +86,9 @@ def add_error_handlers(app: FastAPI) -> None:
     @app.middleware("http")
     async def guard(request: Request, call_next):
         # Чужая страница в браузере могла бы отправить POST на localhost и стереть данные.
-        if request.method != "GET" and request.headers.get("sec-fetch-site") == "cross-site":
+        # Без заголовка приходят curl и тесты; "none" — адрес открыт самим пользователем.
+        site = request.headers.get("sec-fetch-site", "none")
+        if request.method != "GET" and site not in ("same-origin", "none"):
             return error_response(403, "validation_error", "Запрос с чужого сайта отклонён.")
         try:
             return await call_next(request)
