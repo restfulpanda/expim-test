@@ -3,8 +3,10 @@ import sqlite3
 from contextlib import closing
 
 import pytest
+from fastapi.testclient import TestClient
 
-from app.infrastructure.sqlite.database import connect, ensure_db, transaction
+from app.infrastructure.sqlite.database import connect, transaction
+from app.main import create_app
 
 NEW_RECEIPT = (
     "INSERT INTO receipts (product_id, received_on, qty, unit_cost)"
@@ -35,8 +37,8 @@ def test_new_database_has_brief_data(client, settings):
 def test_restart_keeps_entered_data(client, settings):
     with closing(connect(settings.db_path)) as conn:
         conn.execute(NEW_RECEIPT, (1,))
-    ensure_db(settings.db_path, settings.contracts_dir)
-    assert count(settings, "receipts") == 4
+    with TestClient(create_app(settings)):
+        assert count(settings, "receipts") == 4
 
 
 def test_failed_transaction_rolls_back(client, settings):

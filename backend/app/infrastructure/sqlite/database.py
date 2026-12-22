@@ -3,7 +3,7 @@
 import json
 import logging
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -32,7 +32,8 @@ def transaction(conn: sqlite3.Connection) -> Iterator[None]:
         raise
 
 
-def ensure_db(path: Path, contracts_dir: Path) -> None:
+def ensure_db(path: Path, contracts_dir: Path, fill: Callable[[sqlite3.Connection], None]) -> None:
+    """Создаёт базу, если файла нет. fill наполняет её до того, как файл появится на месте."""
     if path.exists():
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -42,12 +43,28 @@ def ensure_db(path: Path, contracts_dir: Path) -> None:
     conn = connect(draft)
     try:
         conn.executescript((contracts_dir / "schema.sql").read_text(encoding="utf-8"))
-        with transaction(conn):
-            seed(conn, contracts_dir)
+        fill(conn)
     finally:
         conn.close()
     draft.replace(path)
     logger.info("Создана база с демоданными: %s", path)
+
+
+def clear(conn: sqlite3.Connection) -> None:
+    """Удаляет все строки. Порядок таблиц — от зависимых к справочникам."""
+    for table in (
+        "marketplace_events",
+        "sync_runs",
+        "fifo_allocations",
+        "expenses",
+        "returns",
+        "sales",
+        "receipts",
+        "listings",
+        "products",
+        "marketplaces",
+    ):
+        conn.execute(f"DELETE FROM {table}")
 
 
 def seed(conn: sqlite3.Connection, contracts_dir: Path) -> None:

@@ -1,19 +1,26 @@
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, Request
+from fastapi import Depends, Query, Request
 
+from app.api.schemas import IsoDate
 from app.application.ports import Storage
 from app.infrastructure.sqlite.database import connect
 from app.infrastructure.sqlite.storage import SqliteStorage
 
 
 def get_storage(request: Request) -> Iterator[Storage]:
-    conn = connect(request.app.state.settings.db_path)
+    settings = request.app.state.settings
+    conn = connect(settings.db_path)
     try:
-        yield SqliteStorage(conn)
+        yield SqliteStorage(conn, settings.contracts_dir)
     finally:
         conn.close()
 
 
 StorageDep = Annotated[Storage, Depends(get_storage)]
+
+FromDate = Annotated[IsoDate | None, Query(alias="from")]
+ToDate = Annotated[IsoDate | None, Query(alias="to")]
+# Граница SQLite: число больше не помещается в INTEGER.
+ProductId = Annotated[int | None, Query(ge=-(2**63), lt=2**63)]
