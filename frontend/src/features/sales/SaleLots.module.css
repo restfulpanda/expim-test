@@ -1,0 +1,8 @@
+/* Таблица шире телефона: строка партий держится у левого края и переносится по ширине экрана. */
+.lots {
+  position: sticky;
+  left: 8px;
+  display: block;
+  max-width: calc(100vw - 96px);
+  white-space: normal;
+}

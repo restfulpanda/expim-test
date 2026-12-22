@@ -1,0 +1,15 @@
+.amount {
+  height: auto;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.amount:hover {
+  text-decoration: underline;
+}

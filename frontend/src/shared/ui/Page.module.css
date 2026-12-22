@@ -1,0 +1,89 @@
+/* Нахлёст в 1px: при дробном масштабе между шапкой и полосой видна щель. */
+.head {
+  margin-top: -1px;
+  color: var(--on-ink);
+  background: var(--ink);
+}
+
+.wrap {
+  box-sizing: border-box;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: var(--page-title, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 70ch;
+  margin: 12px 0 0;
+  color: var(--on-ink-soft);
+  font-size: 18px;
+}
+
+.lead strong {
+  color: var(--on-ink);
+}
+
+.body {
+  padding-block: 48px 80px;
+}
+
+.section + .section {
+  margin-top: 64px;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 20px;
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.sectionHead p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding: 20px 16px 28px;
+  }
+
+  .head h1 {
+    font-size: 36px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .body {
+    padding-block: 32px 56px;
+  }
+
+  .section + .section {
+    margin-top: 48px;
+  }
+
+  .sectionHead h2 {
+    font-size: 24px;
+  }
+}
