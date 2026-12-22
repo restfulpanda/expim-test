@@ -7,6 +7,8 @@ import { formatMoney } from "@/shared/lib/money";
 
 type Impact = Schemas["Impact"];
 
+const noWrap = () => ({ style: { whiteSpace: "nowrap" as const } });
+
 function compare({ before, after, stock_before, stock_after }: Impact) {
   const money = (["profit", "revenue", "cogs", "expenses"] as const).map((name) => ({
     title: METRIC_LABELS[name],
@@ -31,14 +33,15 @@ export function ImpactView({ impact }: { impact: Impact }) {
         dataSource={compare(impact)}
         columns={[
           { title: "За всё время", dataIndex: "title" },
-          { title: "Было", dataIndex: "before", align: "right" },
+          { title: "Было", dataIndex: "before", align: "right", onCell: noWrap },
           {
             title: "Стало",
             dataIndex: "after",
             align: "right",
+            onCell: noWrap,
             render: (after: string, row) =>
               after === row.before ? (
-                <Typography.Text type="secondary">без изменений</Typography.Text>
+                <Typography.Text type="secondary">{after}</Typography.Text>
               ) : (
                 <Typography.Text strong>{after}</Typography.Text>
               ),
@@ -56,11 +59,11 @@ export function ImpactView({ impact }: { impact: Impact }) {
             pagination={false}
             dataSource={impact.recosted_sales}
             columns={[
-              { title: "Дата", dataIndex: "sold_on", render: formatDate },
               {
                 title: "Продажа",
                 key: "sale",
-                render: (_, sale) => `${sale.product_name}, ${MARKETPLACE_LABELS[sale.marketplace]}`,
+                render: (_, sale) =>
+                  `${formatDate(sale.sold_on)}, ${sale.product_name}, ${MARKETPLACE_LABELS[sale.marketplace]}`,
               },
               {
                 title: "Себестоимость",

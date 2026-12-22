@@ -35,6 +35,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .profit {
+    font-size: calc(var(--ant-font-size-heading-1) * 0.8);
+  }
+
   .keyMetrics {
     flex-direction: column;
     align-items: stretch;

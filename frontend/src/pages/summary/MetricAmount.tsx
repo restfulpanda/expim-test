@@ -21,7 +21,7 @@ export function MetricAmount({ metric, slice, onOpen }: Props) {
   const { profit } = slice.metrics;
   const loss = profit < 0;
   return (
-    <Flex component="span" align="center" gap="small" style={{ display: "inline-flex" }}>
+    <Flex component="span" wrap align="center" gap="small" style={{ display: "inline-flex" }}>
       {loss && <Tag color="error">убыток</Tag>}
       <Typography.Text strong type={loss ? "danger" : profit > 0 ? "success" : undefined} style={{ fontSize: "inherit" }}>
         {amount}
