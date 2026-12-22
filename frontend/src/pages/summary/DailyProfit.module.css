@@ -1,0 +1,62 @@
+.chart {
+  display: flex;
+  margin: 0;
+  padding: 24px 0 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.day {
+  flex: 1 0 12px;
+  text-align: center;
+}
+
+.plot {
+  position: relative;
+  height: 120px;
+  margin-bottom: 24px;
+}
+
+.zero {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--ant-color-border);
+}
+
+.gain,
+.loss {
+  position: absolute;
+  left: 50%;
+  width: min(24px, calc(100% - 2px));
+  background: var(--ant-color-primary);
+  border-radius: 4px 4px 0 0;
+  transform: translateX(-50%);
+}
+
+.loss {
+  background: var(--ant-color-error);
+  border-radius: 0 0 4px 4px;
+}
+
+.plot:hover .gain,
+.plot:hover .loss {
+  opacity: 0.8;
+}
+
+.value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.loss .value {
+  top: 100%;
+  bottom: auto;
+}
+
+.date {
+  color: var(--ant-color-text-secondary);
+  white-space: nowrap;
+}

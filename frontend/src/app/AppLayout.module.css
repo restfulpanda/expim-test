@@ -23,12 +23,30 @@
   border-bottom: 0;
 }
 
+.period {
+  margin-inline-start: auto;
+}
+
 @media (max-width: 767px) {
   .wrap {
     padding: 16px;
   }
 
+  /* Телефон: разделы и «Добавить» в первом ряду, период — во втором. */
+  .brand {
+    display: none;
+  }
+
   .nav :global(.ant-menu-item) {
-    padding-inline: 10px;
+    padding-inline: 8px;
+  }
+
+  .nav :global(.ant-menu-item:first-child) {
+    padding-inline-start: 0;
+  }
+
+  .period {
+    order: 1;
+    width: 100%;
   }
 }

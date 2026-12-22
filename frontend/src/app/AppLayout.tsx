@@ -23,7 +23,7 @@ export function AppLayout() {
       <header className={styles.header}>
         <Flex wrap align="center" justify="space-between" gap="small" className={styles.wrap}>
           <Flex align="center" gap="middle" className={styles.nav}>
-            <Typography.Text strong>EXPIM</Typography.Text>
+            <Typography.Text strong className={styles.brand}>EXPIM</Typography.Text>
             <Menu
               mode="horizontal"
               disabledOverflow
@@ -34,10 +34,10 @@ export function AppLayout() {
               }))}
             />
           </Flex>
-          <Flex wrap gap="small">
+          <div className={styles.period}>
             <PeriodPicker />
-            <AddOperation onSaved={setImpact} />
-          </Flex>
+          </div>
+          <AddOperation onSaved={setImpact} />
         </Flex>
       </header>
       <main className={styles.wrap}>

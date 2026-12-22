@@ -11,7 +11,7 @@ export function StockAndCheck({ summary }: { summary: Schemas["Summary"] }) {
   const day = formatDate(summary.period.to);
   const formula = `${formatMoney(check.purchases)} закупок = ${formatMoney(check.cogs)} себестоимости + ${formatMoney(check.stock)} остатков`;
   return (
-    <Card variant="borderless" size="small">
+    <Card variant="borderless">
       <Flex wrap justify="space-between" align="center" gap="middle">
         <Typography.Text>
           Деньги в остатках на {day}:{" "}

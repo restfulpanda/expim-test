@@ -8,6 +8,14 @@ export const theme: ThemeConfig = {
     colorLink: "#1f2de6",
     colorSuccess: "#0b7a4b",
     colorError: "#c02626",
+    // Светлые фоны заданы явно: из тёмных основных цветов Ant Design выводит грязные оттенки.
+    colorPrimaryBg: "#eceefd",
+    colorPrimaryBgHover: "#dde0fb",
+    colorInfoBg: "#eceefd",
+    colorSuccessBg: "#e9f5ef",
+    colorSuccessBorder: "#a9d6c0",
+    colorErrorBg: "#fdeeee",
+    colorErrorBorder: "#f0b4b4",
     colorTextBase: "#0b0c0e",
     colorTextSecondary: "#4d535c",
     colorTextDescription: "#4d535c",
@@ -25,6 +33,7 @@ export const theme: ThemeConfig = {
   },
   components: {
     Table: { headerBg: "transparent", headerColor: "#4d535c", headerSplitColor: "transparent", cellPaddingInlineSM: 12 },
+    Typography: { titleMarginTop: 0 },
     Menu: { horizontalItemSelectedColor: "#0b0c0e", itemColor: "#4d535c" },
     Button: { primaryShadow: "none", defaultShadow: "none" },
   },

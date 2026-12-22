@@ -13,7 +13,7 @@ export function formatMoney(kopecks: number): string {
 /** Ввод в рублях → целые копейки без дробной арифметики. Непонятный ввод — ошибка с текстом для поля. */
 export function parseRubles(input: string, minKopecks = 0): number {
   const match = /^(\d+|\d{1,3}(?:\s\d{3})+)(?:[.,](\d+))?$/.exec(input.trim());
-  if (!match) throw new Error("Введите сумму в рублях, например 1 500,50");
+  if (!match) throw new Error("Введите сумму в рублях, например 1\u00a0500,50");
   const [, rubles = "", fraction = ""] = match;
   if (fraction.length > 2) throw new Error("Не больше двух знаков после запятой");
   const kopecks = Number(rubles.replace(/\s/g, "") + fraction.padEnd(2, "0"));

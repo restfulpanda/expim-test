@@ -55,7 +55,6 @@ export function OperationModal<V extends CommonValues>({ title, dateName, save, 
       onCancel={onClose}
     >
       <Form form={form} layout="vertical" requiredMark={false} scrollToFirstError onFinish={submit}>
-        {error && <Alert type="error" showIcon title={error.message} style={{ marginBottom: 16 }} />}
         <Form.Item name="product_id" label="Товар" rules={[required("Выберите товар")]}>
           <Select
             loading={products.isPending}
@@ -70,6 +69,8 @@ export function OperationModal<V extends CommonValues>({ title, dateName, save, 
           <Input inputMode="numeric" />
         </Form.Item>
         {children}
+        {/* Рядом с кнопками: на телефоне верх формы прокручен за экран. */}
+        {error && <Alert type="error" showIcon title={error.message} />}
       </Form>
     </Modal>
   );

@@ -28,7 +28,6 @@ export function ImpactView({ impact }: { impact: Impact }) {
         size="small"
         rowKey="title"
         pagination={false}
-        scroll={{ x: "max-content" }}
         dataSource={compare(impact)}
         columns={[
           { title: "За всё время", dataIndex: "title" },
@@ -55,7 +54,6 @@ export function ImpactView({ impact }: { impact: Impact }) {
             size="small"
             rowKey="sale_id"
             pagination={false}
-            scroll={{ x: "max-content" }}
             dataSource={impact.recosted_sales}
             columns={[
               { title: "Дата", dataIndex: "sold_on", render: formatDate },

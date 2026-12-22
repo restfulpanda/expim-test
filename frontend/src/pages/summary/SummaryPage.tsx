@@ -10,6 +10,7 @@ import { queries } from "@/shared/api/queries";
 import { formatDate } from "@/shared/lib/format";
 import { QueryState } from "@/shared/ui/QueryState";
 
+import { DailyProfit } from "./DailyProfit";
 import { KeyMetrics } from "./KeyMetrics";
 import type { OpenBreakdown, Slice } from "./MetricAmount";
 import { ProductMarketplaceTable } from "./ProductMarketplaceTable";
@@ -56,6 +57,7 @@ function Report({ summary, onOpen }: { summary: Schemas["Summary"]; onOpen: Open
             <TopExpenses total={total} marketplaces={marketplaces} onOpen={onOpen} />
           </div>
           <ProductMarketplaceTable rows={matrix} total={total} onOpen={onOpen} />
+          <DailyProfit days={summary.by_day} />
         </>
       )}
     </Flex>

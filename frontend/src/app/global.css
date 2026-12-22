@@ -4,6 +4,10 @@ body {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+h2.ant-typography {
+  margin-top: 0;
+}
+
 @media (max-width: 767px) {
   .ant-btn {
     min-height: 44px;

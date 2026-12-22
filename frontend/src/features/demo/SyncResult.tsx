@@ -53,7 +53,7 @@ export function SyncResult({ runs, changes }: Pick<Result, "runs" | "changes">) 
       ) : (
         changes.map(({ action, sale_id, external_id, marketplace, product_name, fields }) => (
           <Typography.Text key={sale_id}>
-            <Tag color={action === "created" ? "success" : "gold"}>{action === "created" ? "создана" : "исправлена"}</Tag>
+            <Tag color={action === "created" ? "success" : "gold"}>{action === "created" ? "создана" : "исправлена"}</Tag>{" "}
             {MARKETPLACE_LABELS[marketplace]}, {product_name}, {external_id}
             {fields.map(({ name, before, after }) => (
               <span key={name}>
