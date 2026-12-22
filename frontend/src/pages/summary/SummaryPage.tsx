@@ -58,15 +58,20 @@ function Report({ summary, onOpen, onOpenDay }: ReportProps) {
         lead={
           <>
             {formatDate(period.from)} – {formatDate(period.to)}, маржа{" "}
-            <MetricAmount metric="margin" slice={total} onOpen={onOpen} />. Лента показывает, на что ушла выручка. Любая
-            сумма раскрывается до партий закупки.
+            <MetricAmount metric="margin" slice={total} onOpen={onOpen} />.{" "}
+            {matrix.length > 0 &&
+              (profit < 0
+                ? "Затраты больше выручки: красная отметка на ленте показывает, где выручка закончилась."
+                : "Лента показывает, на что ушла выручка. Любая сумма раскрывается до партий закупки.")}
           </>
         }
       >
-        <div className={styles.head}>
-          <MoneySplit slice={total} size="large" onOpen={onOpen} />
-          <SplitLegend slice={total} onOpen={onOpen} />
-        </div>
+        {matrix.length > 0 && (
+          <div className={styles.head}>
+            <MoneySplit slice={total} size="large" onOpen={onOpen} />
+            <SplitLegend slice={total} onOpen={onOpen} />
+          </div>
+        )}
       </PageHead>
       <PageBody>
         {matrix.length === 0 ? (
@@ -75,7 +80,7 @@ function Report({ summary, onOpen, onOpenDay }: ReportProps) {
           </Section>
         ) : (
           <>
-            <Section title="Что остаётся с каждой площадки" note="Длина ленты — выручка площадки, масштаб общий.">
+            <Section title="Что остаётся с каждой площадки" note="Длина ленты — выручка площадки, при убытке — её затраты. Масштаб общий.">
               <Marketplaces slices={marketplaces} onOpen={onOpen} />
             </Section>
             <Section title="Какие товары приносят прибыль">

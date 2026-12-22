@@ -1,5 +1,6 @@
 /* Лента «куда ушла выручка» */
 .split {
+  position: relative;
   display: flex;
   height: 56px;
   background: var(--track);
@@ -25,6 +26,16 @@
 
 .part + .part {
   border-inline-start: 2px solid transparent;
+}
+
+/* При убытке затраты длиннее выручки: отметка показывает её конец. */
+.revenueEnd {
+  position: absolute;
+  inset-block: -8px;
+  width: 4px;
+  margin-inline-start: -2px;
+  background: var(--money-loss);
+  outline: 2px solid var(--on-ink);
 }
 
 button.part {

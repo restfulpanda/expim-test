@@ -38,6 +38,9 @@ export function MoneySplit({ slice, longest, size, onOpen }: SplitProps) {
           </Tooltip>
         );
       })}
+      {metrics.profit < 0 && (
+        <i className={styles.revenueEnd} title="Здесь закончилась выручка" style={{ left: `${(metrics.revenue / scale) * 100}%` }} />
+      )}
     </div>
   );
 }
