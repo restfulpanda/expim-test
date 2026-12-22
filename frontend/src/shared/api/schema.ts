@@ -515,6 +515,7 @@ export interface operations {
                     };
                 };
             };
+            403: components["responses"]["Error"];
             404: components["responses"]["Error"];
             409: components["responses"]["Error"];
             422: components["responses"]["Error"];
@@ -570,6 +571,7 @@ export interface operations {
                     };
                 };
             };
+            403: components["responses"]["Error"];
             404: components["responses"]["Error"];
             422: components["responses"]["Error"];
         };
@@ -616,6 +618,7 @@ export interface operations {
                     "application/json": components["schemas"]["SyncResult"];
                 };
             };
+            403: components["responses"]["Error"];
             409: components["responses"]["Error"];
         };
     };
@@ -635,6 +638,7 @@ export interface operations {
                 };
                 content?: never;
             };
+            403: components["responses"]["Error"];
         };
     };
 }
