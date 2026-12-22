@@ -211,3 +211,34 @@ def test_reset_restores_brief_data(client, check):
     check(client.get("/api/summary"), "/api/summary", "summary")
     check(client.get("/api/sales"), "/api/sales", "sales")
     check(client.post("/api/receipts", json=BACKDATED), "/api/receipts", "create-receipt-backdated")
+
+
+def test_sync_and_repeat(client, check, settings):
+    check(client.post("/api/sync/demo"), "/api/sync/demo", "sync-first")
+    check(client.get("/api/summary"), "/api/summary", "summary-after-sync")
+    corrected = [s["id"] for s in client.get("/api/sales").json() if s["corrected"]]
+    assert corrected == [2]
+    before = facts(settings)
+    check(client.post("/api/sync/demo"), "/api/sync/demo", "sync-repeat")
+    after = facts(settings)
+    assert len(after.pop("sync_runs")) == len(before.pop("sync_runs")) + 2
+    assert after == before
+
+
+def test_sync_without_stock_changes_nothing(client, check, settings):
+    client.post("/api/sales", json=SALE | {"product_id": 2, "sold_on": "2026-12-07", "qty": 3})
+    before = facts(settings)
+    response = client.post("/api/sync/demo")
+    assert response.status_code == 409
+    assert check(response, "/api/sync/demo")["error"]["code"] == "insufficient_stock"
+    assert facts(settings) == before
+
+
+def test_sync_unknown_listing_changes_nothing(client, check, settings):
+    with closing(connect(settings.db_path)) as conn:
+        conn.execute("UPDATE listings SET external_id = 'X' WHERE external_id = 'WB-200002'")
+    before = facts(settings)
+    response = client.post("/api/sync/demo")
+    assert response.status_code == 409
+    assert check(response, "/api/sync/demo")["error"]["code"] == "unknown_listing"
+    assert facts(settings) == before

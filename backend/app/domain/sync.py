@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from app.domain.impact import Impact
+
 
 @dataclass(frozen=True)
 class ReportedSale:
@@ -53,3 +55,10 @@ class SyncRun:
     @property
     def complete(self) -> bool:
         return self.control_total == self.loaded_total
+
+
+@dataclass(frozen=True)
+class SyncResult:
+    runs: list[SyncRun]
+    changes: list[SaleChange]
+    impact: Impact
