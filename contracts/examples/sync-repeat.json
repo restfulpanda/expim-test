@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "marketplace": "ozon",
+      "received": 2,
+      "created": 0,
+      "updated": 0,
+      "unchanged": 2,
+      "control_total": 540000,
+      "loaded_total": 540000,
+      "complete": true
+    },
+    {
+      "marketplace": "wb",
+      "received": 2,
+      "created": 0,
+      "updated": 0,
+      "unchanged": 2,
+      "control_total": 275000,
+      "loaded_total": 275000,
+      "complete": true
+    }
+  ],
+  "changes": [],
+  "impact": {
+    "before": {
+      "units": 6,
+      "revenue": 815000,
+      "cogs": 460000,
+      "commission": 84500,
+      "logistics": 33000,
+      "ads": 37000,
+      "expenses": 154500,
+      "profit": 200500,
+      "margin": 0.246
+    },
+    "after": {
+      "units": 6,
+      "revenue": 815000,
+      "cogs": 460000,
+      "commission": 84500,
+      "logistics": 33000,
+      "ads": 37000,
+      "expenses": 154500,
+      "profit": 200500,
+      "margin": 0.246
+    },
+    "stock_before": 220000,
+    "stock_after": 220000,
+    "recosted_sales": []
+  }
+}

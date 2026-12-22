@@ -1,0 +1,9 @@
+{
+  "result": {
+    "operations": [
+      { "operation_id": "OZ-S-1", "operation_date": "2026-12-05T09:14:00Z", "offer_id": "OZ-100001", "quantity": 2, "price": "1500.00", "services": { "commission": "300.00", "delivery": "100.00", "advertising": "150.00" } },
+      { "operation_id": "OZ-S-2", "operation_date": "2026-12-07T15:40:00Z", "offer_id": "OZ-100002", "quantity": 2, "price": "1200.00", "services": { "commission": "240.00", "delivery": "120.00", "advertising": "80.00" } }
+    ],
+    "totals": { "accruals_for_sale": "5400.00" }
+  }
+}

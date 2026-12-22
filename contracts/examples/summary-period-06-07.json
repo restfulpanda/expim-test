@@ -1,0 +1,136 @@
+{
+  "period": {
+    "from": "2026-12-06",
+    "to": "2026-12-07"
+  },
+  "totals": {
+    "units": 3,
+    "revenue": 390000,
+    "cogs": 220000,
+    "commission": 39000,
+    "logistics": 17000,
+    "ads": 18000,
+    "expenses": 74000,
+    "profit": 96000,
+    "margin": 0.2462
+  },
+  "stock": {
+    "qty": 4,
+    "value": 280000
+  },
+  "by_product": [
+    {
+      "product_id": 2,
+      "product_name": "Товар Б",
+      "metrics": {
+        "units": 2,
+        "revenue": 240000,
+        "cogs": 120000,
+        "commission": 24000,
+        "logistics": 12000,
+        "ads": 8000,
+        "expenses": 44000,
+        "profit": 76000,
+        "margin": 0.3167
+      }
+    },
+    {
+      "product_id": 1,
+      "product_name": "Товар А",
+      "metrics": {
+        "units": 1,
+        "revenue": 150000,
+        "cogs": 100000,
+        "commission": 15000,
+        "logistics": 5000,
+        "ads": 10000,
+        "expenses": 30000,
+        "profit": 20000,
+        "margin": 0.1333
+      }
+    }
+  ],
+  "by_marketplace": [
+    {
+      "marketplace": "ozon",
+      "metrics": {
+        "units": 2,
+        "revenue": 240000,
+        "cogs": 120000,
+        "commission": 24000,
+        "logistics": 12000,
+        "ads": 8000,
+        "expenses": 44000,
+        "profit": 76000,
+        "margin": 0.3167
+      }
+    },
+    {
+      "marketplace": "wb",
+      "metrics": {
+        "units": 1,
+        "revenue": 150000,
+        "cogs": 100000,
+        "commission": 15000,
+        "logistics": 5000,
+        "ads": 10000,
+        "expenses": 30000,
+        "profit": 20000,
+        "margin": 0.1333
+      }
+    }
+  ],
+  "by_product_marketplace": [
+    {
+      "product_id": 2,
+      "product_name": "Товар Б",
+      "marketplace": "ozon",
+      "metrics": {
+        "units": 2,
+        "revenue": 240000,
+        "cogs": 120000,
+        "commission": 24000,
+        "logistics": 12000,
+        "ads": 8000,
+        "expenses": 44000,
+        "profit": 76000,
+        "margin": 0.3167
+      }
+    },
+    {
+      "product_id": 1,
+      "product_name": "Товар А",
+      "marketplace": "wb",
+      "metrics": {
+        "units": 1,
+        "revenue": 150000,
+        "cogs": 100000,
+        "commission": 15000,
+        "logistics": 5000,
+        "ads": 10000,
+        "expenses": 30000,
+        "profit": 20000,
+        "margin": 0.1333
+      }
+    }
+  ],
+  "by_day": [
+    {
+      "date": "2026-12-06",
+      "revenue": 150000,
+      "profit": 20000
+    },
+    {
+      "date": "2026-12-07",
+      "revenue": 240000,
+      "profit": 76000
+    }
+  ],
+  "reconciliation": {
+    "purchases": 680000,
+    "cogs": 400000,
+    "stock": 280000,
+    "difference": 0,
+    "ok": true
+  }
+}

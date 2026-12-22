@@ -1,0 +1,178 @@
+{
+  "period": {
+    "from": "2026-12-01",
+    "to": "2026-12-08"
+  },
+  "totals": {
+    "units": 6,
+    "revenue": 815000,
+    "cogs": 460000,
+    "commission": 84500,
+    "logistics": 33000,
+    "ads": 37000,
+    "expenses": 154500,
+    "profit": 200500,
+    "margin": 0.246
+  },
+  "stock": {
+    "qty": 3,
+    "value": 220000
+  },
+  "by_product": [
+    {
+      "product_id": 2,
+      "product_name": "Товар Б",
+      "metrics": {
+        "units": 3,
+        "revenue": 365000,
+        "cogs": 180000,
+        "commission": 36500,
+        "logistics": 18000,
+        "ads": 12000,
+        "expenses": 66500,
+        "profit": 118500,
+        "margin": 0.3247
+      }
+    },
+    {
+      "product_id": 1,
+      "product_name": "Товар А",
+      "metrics": {
+        "units": 3,
+        "revenue": 450000,
+        "cogs": 280000,
+        "commission": 48000,
+        "logistics": 15000,
+        "ads": 25000,
+        "expenses": 88000,
+        "profit": 82000,
+        "margin": 0.1822
+      }
+    }
+  ],
+  "by_marketplace": [
+    {
+      "marketplace": "ozon",
+      "metrics": {
+        "units": 4,
+        "revenue": 540000,
+        "cogs": 320000,
+        "commission": 54000,
+        "logistics": 22000,
+        "ads": 23000,
+        "expenses": 99000,
+        "profit": 121000,
+        "margin": 0.2241
+      }
+    },
+    {
+      "marketplace": "wb",
+      "metrics": {
+        "units": 2,
+        "revenue": 275000,
+        "cogs": 140000,
+        "commission": 30500,
+        "logistics": 11000,
+        "ads": 14000,
+        "expenses": 55500,
+        "profit": 79500,
+        "margin": 0.2891
+      }
+    }
+  ],
+  "by_product_marketplace": [
+    {
+      "product_id": 2,
+      "product_name": "Товар Б",
+      "marketplace": "ozon",
+      "metrics": {
+        "units": 2,
+        "revenue": 240000,
+        "cogs": 120000,
+        "commission": 24000,
+        "logistics": 12000,
+        "ads": 8000,
+        "expenses": 44000,
+        "profit": 76000,
+        "margin": 0.3167
+      }
+    },
+    {
+      "product_id": 1,
+      "product_name": "Товар А",
+      "marketplace": "ozon",
+      "metrics": {
+        "units": 2,
+        "revenue": 300000,
+        "cogs": 200000,
+        "commission": 30000,
+        "logistics": 10000,
+        "ads": 15000,
+        "expenses": 55000,
+        "profit": 45000,
+        "margin": 0.15
+      }
+    },
+    {
+      "product_id": 2,
+      "product_name": "Товар Б",
+      "marketplace": "wb",
+      "metrics": {
+        "units": 1,
+        "revenue": 125000,
+        "cogs": 60000,
+        "commission": 12500,
+        "logistics": 6000,
+        "ads": 4000,
+        "expenses": 22500,
+        "profit": 42500,
+        "margin": 0.34
+      }
+    },
+    {
+      "product_id": 1,
+      "product_name": "Товар А",
+      "marketplace": "wb",
+      "metrics": {
+        "units": 1,
+        "revenue": 150000,
+        "cogs": 80000,
+        "commission": 18000,
+        "logistics": 5000,
+        "ads": 10000,
+        "expenses": 33000,
+        "profit": 37000,
+        "margin": 0.2467
+      }
+    }
+  ],
+  "by_day": [
+    {
+      "date": "2026-12-04",
+      "revenue": 150000,
+      "profit": 37000
+    },
+    {
+      "date": "2026-12-05",
+      "revenue": 300000,
+      "profit": 45000
+    },
+    {
+      "date": "2026-12-07",
+      "revenue": 240000,
+      "profit": 76000
+    },
+    {
+      "date": "2026-12-08",
+      "revenue": 125000,
+      "profit": 42500
+    }
+  ],
+  "reconciliation": {
+    "purchases": 680000,
+    "cogs": 460000,
+    "stock": 220000,
+    "difference": 0,
+    "ok": true
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "sku": "A",
+    "name": "Товар А",
+    "listings": [
+      {
+        "marketplace": "ozon",
+        "external_id": "OZ-100001"
+      },
+      {
+        "marketplace": "wb",
+        "external_id": "WB-200001"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "sku": "B",
+    "name": "Товар Б",
+    "listings": [
+      {
+        "marketplace": "ozon",
+        "external_id": "OZ-100002"
+      },
+      {
+        "marketplace": "wb",
+        "external_id": "WB-200002"
+      }
+    ]
+  }
+]

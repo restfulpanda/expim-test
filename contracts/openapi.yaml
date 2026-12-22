@@ -1,0 +1,460 @@
+openapi: 3.1.0
+info:
+  title: EXPIM — управленческая аналитика
+  version: 1.0.0
+  description: |
+    Контракт между backend и frontend. Меняется раньше кода, только координирующей сессией.
+
+    - Деньги — целые копейки. Даты — `YYYY-MM-DD`, границы периода включаются.
+    - `margin` — доля прибыли в выручке, 4 знака после запятой; `null`, если выручки нет.
+    - Без `from` и `to` период равен диапазону дат всех операций.
+    - Любая ошибка имеет вид `Error`.
+servers:
+  - url: /
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Приложение отвечает и видит базу
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, const: ok }
+  /api/products:
+    get:
+      operationId: listProducts
+      summary: Товары с идентификаторами на площадках
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Product" }
+  /api/summary:
+    get:
+      operationId: getSummary
+      summary: Показатели за период для главного экрана
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Summary" }
+        "422": { $ref: "#/components/responses/Error" }
+  /api/sales:
+    get:
+      operationId: listSales
+      summary: Продажи с расходами и партиями FIFO — расшифровка любого показателя
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+        - $ref: "#/components/parameters/ProductId"
+        - name: marketplace
+          in: query
+          schema: { $ref: "#/components/schemas/Marketplace" }
+      responses:
+        "200":
+          description: По убыванию даты, затем id
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Sale" }
+        "422": { $ref: "#/components/responses/Error" }
+    post:
+      operationId: createSale
+      summary: Добавить продажу и пересчитать FIFO товара
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewSale" }
+      responses:
+        "201":
+          description: Создано
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sale, impact]
+                properties:
+                  sale: { $ref: "#/components/schemas/Sale" }
+                  impact: { $ref: "#/components/schemas/Impact" }
+        "404": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /api/receipts:
+    get:
+      operationId: listReceipts
+      summary: Поступления
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+        - $ref: "#/components/parameters/ProductId"
+      responses:
+        "200":
+          description: По убыванию даты, затем id
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Receipt" }
+        "422": { $ref: "#/components/responses/Error" }
+    post:
+      operationId: createReceipt
+      summary: Добавить поступление и пересчитать FIFO товара
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewReceipt" }
+      responses:
+        "201":
+          description: Создано
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [receipt, impact]
+                properties:
+                  receipt: { $ref: "#/components/schemas/Receipt" }
+                  impact: { $ref: "#/components/schemas/Impact" }
+        "404": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /api/stock:
+    get:
+      operationId: getStock
+      summary: Остатки по товарам и партиям на конец дня
+      parameters:
+        - name: as_of
+          in: query
+          description: Без параметра — дата последней операции
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Stock" }
+        "422": { $ref: "#/components/responses/Error" }
+  /api/sync/demo:
+    post:
+      operationId: runDemoSync
+      summary: Загрузить имитацию отчётов Ozon и WB
+      description: |
+        Отчёт один и тот же при каждом вызове. Первый вызов создаёт одну продажу, исправляет
+        одну задним числом и пропускает два дубля; повторный ничего не меняет.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SyncResult" }
+        "409": { $ref: "#/components/responses/Error" }
+  /api/demo/reset:
+    post:
+      operationId: resetDemo
+      summary: Вернуть базу к данным из ТЗ
+      responses:
+        "204": { description: Готово }
+components:
+  parameters:
+    From:
+      name: from
+      in: query
+      schema: { type: string, format: date }
+    To:
+      name: to
+      in: query
+      schema: { type: string, format: date }
+    ProductId:
+      name: product_id
+      in: query
+      schema: { type: integer }
+  responses:
+    Error:
+      description: Ошибка
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Marketplace: { type: string, enum: [ozon, wb] }
+    Kopecks: { type: integer }
+    Margin: { type: [number, "null"] }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, fields]
+          properties:
+            code:
+              type: string
+              enum: [validation_error, not_found, insufficient_stock, internal_error]
+            message: { type: string, description: Готовый текст на русском для пользователя }
+            fields:
+              type: object
+              description: Имя поля → текст ошибки; пустой объект, если ошибка не про поля
+              additionalProperties: { type: string }
+    Product:
+      type: object
+      required: [id, sku, name, listings]
+      properties:
+        id: { type: integer }
+        sku: { type: string }
+        name: { type: string }
+        listings:
+          type: array
+          items:
+            type: object
+            required: [marketplace, external_id]
+            properties:
+              marketplace: { $ref: "#/components/schemas/Marketplace" }
+              external_id: { type: string }
+    Metrics:
+      type: object
+      required: [units, revenue, cogs, commission, logistics, ads, expenses, profit, margin]
+      properties:
+        units: { type: integer }
+        revenue: { $ref: "#/components/schemas/Kopecks" }
+        cogs: { $ref: "#/components/schemas/Kopecks", description: Себестоимость по FIFO }
+        commission: { $ref: "#/components/schemas/Kopecks" }
+        logistics: { $ref: "#/components/schemas/Kopecks" }
+        ads: { $ref: "#/components/schemas/Kopecks" }
+        expenses: { $ref: "#/components/schemas/Kopecks", description: commission + logistics + ads }
+        profit: { $ref: "#/components/schemas/Kopecks", description: revenue − cogs − expenses }
+        margin: { $ref: "#/components/schemas/Margin" }
+    Summary:
+      type: object
+      required: [period, totals, stock, by_product, by_marketplace, by_product_marketplace, by_day, reconciliation]
+      properties:
+        period:
+          type: object
+          required: [from, to]
+          properties:
+            from: { type: string, format: date }
+            to: { type: string, format: date }
+        totals: { $ref: "#/components/schemas/Metrics" }
+        stock:
+          type: object
+          description: Остаток на конец периода
+          required: [qty, value]
+          properties:
+            qty: { type: integer }
+            value: { $ref: "#/components/schemas/Kopecks" }
+        by_product:
+          type: array
+          description: По убыванию прибыли
+          items:
+            type: object
+            required: [product_id, product_name, metrics]
+            properties:
+              product_id: { type: integer }
+              product_name: { type: string }
+              metrics: { $ref: "#/components/schemas/Metrics" }
+        by_marketplace:
+          type: array
+          description: По убыванию прибыли
+          items:
+            type: object
+            required: [marketplace, metrics]
+            properties:
+              marketplace: { $ref: "#/components/schemas/Marketplace" }
+              metrics: { $ref: "#/components/schemas/Metrics" }
+        by_product_marketplace:
+          type: array
+          description: По убыванию прибыли
+          items:
+            type: object
+            required: [product_id, product_name, marketplace, metrics]
+            properties:
+              product_id: { type: integer }
+              product_name: { type: string }
+              marketplace: { $ref: "#/components/schemas/Marketplace" }
+              metrics: { $ref: "#/components/schemas/Metrics" }
+        by_day:
+          type: array
+          description: Только дни с продажами, по возрастанию даты
+          items:
+            type: object
+            required: [date, revenue, profit]
+            properties:
+              date: { type: string, format: date }
+              revenue: { $ref: "#/components/schemas/Kopecks" }
+              profit: { $ref: "#/components/schemas/Kopecks" }
+        reconciliation:
+          type: object
+          description: |
+            Сверка от первой операции до конца периода. Себестоимость берётся из сохранённых
+            распределений, остаток — из независимого пересчёта FIFO по фактам.
+          required: [purchases, cogs, stock, difference, ok]
+          properties:
+            purchases: { $ref: "#/components/schemas/Kopecks" }
+            cogs: { $ref: "#/components/schemas/Kopecks" }
+            stock: { $ref: "#/components/schemas/Kopecks" }
+            difference: { $ref: "#/components/schemas/Kopecks", description: purchases − cogs − stock }
+            ok: { type: boolean }
+    Allocation:
+      type: object
+      required: [receipt_id, received_on, qty, unit_cost, cost]
+      properties:
+        receipt_id: { type: integer }
+        received_on: { type: string, format: date }
+        qty: { type: integer }
+        unit_cost: { $ref: "#/components/schemas/Kopecks" }
+        cost: { $ref: "#/components/schemas/Kopecks" }
+    Sale:
+      type: object
+      required: [id, product_id, product_name, marketplace, sold_on, unit_price, external_id, corrected, metrics, allocations]
+      properties:
+        id: { type: integer }
+        product_id: { type: integer }
+        product_name: { type: string }
+        marketplace: { $ref: "#/components/schemas/Marketplace" }
+        sold_on: { type: string, format: date }
+        unit_price: { $ref: "#/components/schemas/Kopecks" }
+        external_id: { type: [string, "null"], description: null — введена вручную }
+        corrected: { type: boolean, description: Площадка исправляла операцию }
+        metrics: { $ref: "#/components/schemas/Metrics" }
+        allocations:
+          type: array
+          items: { $ref: "#/components/schemas/Allocation" }
+    Receipt:
+      type: object
+      required: [id, product_id, product_name, received_on, qty, unit_cost, cost, qty_left]
+      properties:
+        id: { type: integer }
+        product_id: { type: integer }
+        product_name: { type: string }
+        received_on: { type: string, format: date }
+        qty: { type: integer }
+        unit_cost: { $ref: "#/components/schemas/Kopecks" }
+        cost: { $ref: "#/components/schemas/Kopecks" }
+        qty_left: { type: integer, description: Остаток партии после всех продаж }
+    Stock:
+      type: object
+      required: [as_of, qty, value, products]
+      properties:
+        as_of: { type: string, format: date }
+        qty: { type: integer }
+        value: { $ref: "#/components/schemas/Kopecks" }
+        products:
+          type: array
+          items:
+            type: object
+            required: [product_id, product_name, qty, value, lots]
+            properties:
+              product_id: { type: integer }
+              product_name: { type: string }
+              qty: { type: integer }
+              value: { $ref: "#/components/schemas/Kopecks" }
+              lots:
+                type: array
+                description: Партии с ненулевым остатком, по порядку списания
+                items:
+                  type: object
+                  required: [receipt_id, received_on, qty_received, qty_left, unit_cost, value]
+                  properties:
+                    receipt_id: { type: integer }
+                    received_on: { type: string, format: date }
+                    qty_received: { type: integer }
+                    qty_left: { type: integer }
+                    unit_cost: { $ref: "#/components/schemas/Kopecks" }
+                    value: { $ref: "#/components/schemas/Kopecks" }
+    NewReceipt:
+      type: object
+      additionalProperties: false
+      required: [product_id, received_on, qty, unit_cost]
+      properties:
+        product_id: { type: integer }
+        received_on: { type: string, format: date, description: Не позже сегодняшней даты по Москве }
+        qty: { type: integer, minimum: 1, maximum: 1000000 }
+        unit_cost: { type: integer, minimum: 1, maximum: 1000000000 }
+    NewSale:
+      type: object
+      additionalProperties: false
+      required: [product_id, marketplace, sold_on, qty, unit_price, commission, logistics, ads]
+      properties:
+        product_id: { type: integer }
+        marketplace: { $ref: "#/components/schemas/Marketplace" }
+        sold_on: { type: string, format: date, description: Не позже сегодняшней даты по Москве }
+        qty: { type: integer, minimum: 1, maximum: 1000000 }
+        unit_price: { type: integer, minimum: 0, maximum: 1000000000 }
+        commission: { type: integer, minimum: 0, maximum: 1000000000, description: За всю продажу }
+        logistics: { type: integer, minimum: 0, maximum: 1000000000, description: За всю продажу }
+        ads: { type: integer, minimum: 0, maximum: 1000000000, description: За всю продажу }
+    Impact:
+      type: object
+      description: Что изменилось за всё время после пересчёта
+      required: [before, after, stock_before, stock_after, recosted_sales]
+      properties:
+        before: { $ref: "#/components/schemas/Metrics" }
+        after: { $ref: "#/components/schemas/Metrics" }
+        stock_before: { $ref: "#/components/schemas/Kopecks" }
+        stock_after: { $ref: "#/components/schemas/Kopecks" }
+        recosted_sales:
+          type: array
+          description: Существовавшие ранее продажи, у которых изменилась себестоимость
+          items:
+            type: object
+            required: [sale_id, product_name, marketplace, sold_on, cogs_before, cogs_after]
+            properties:
+              sale_id: { type: integer }
+              product_name: { type: string }
+              marketplace: { $ref: "#/components/schemas/Marketplace" }
+              sold_on: { type: string, format: date }
+              cogs_before: { $ref: "#/components/schemas/Kopecks" }
+              cogs_after: { $ref: "#/components/schemas/Kopecks" }
+    SyncResult:
+      type: object
+      required: [runs, changes, impact]
+      properties:
+        runs:
+          type: array
+          items:
+            type: object
+            required: [marketplace, received, created, updated, unchanged, control_total, loaded_total, complete]
+            properties:
+              marketplace: { $ref: "#/components/schemas/Marketplace" }
+              received: { type: integer }
+              created: { type: integer }
+              updated: { type: integer }
+              unchanged: { type: integer }
+              control_total: { $ref: "#/components/schemas/Kopecks", description: Выручка по отчёту площадки }
+              loaded_total: { $ref: "#/components/schemas/Kopecks", description: Выручка тех же операций в базе }
+              complete: { type: boolean }
+        changes:
+          type: array
+          description: Созданные и исправленные операции; дубли сюда не входят
+          items:
+            type: object
+            required: [action, sale_id, external_id, marketplace, product_name, fields]
+            properties:
+              action: { type: string, enum: [created, updated] }
+              sale_id: { type: integer }
+              external_id: { type: string }
+              marketplace: { $ref: "#/components/schemas/Marketplace" }
+              product_name: { type: string }
+              fields:
+                type: array
+                description: Пусто для created
+                items:
+                  type: object
+                  required: [name, before, after]
+                  properties:
+                    name: { type: string, enum: [sold_on, qty, unit_price, commission, logistics, ads] }
+                    before: { type: [string, integer] }
+                    after: { type: [string, integer] }
+        impact: { $ref: "#/components/schemas/Impact" }

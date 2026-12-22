@@ -1,0 +1,48 @@
+{
+  "receipt": {
+    "id": 4,
+    "product_id": 1,
+    "product_name": "Товар А",
+    "received_on": "2026-12-02",
+    "qty": 1,
+    "unit_cost": 90000,
+    "cost": 90000,
+    "qty_left": 0
+  },
+  "impact": {
+    "before": {
+      "units": 5,
+      "revenue": 690000,
+      "cogs": 400000,
+      "commission": 69000,
+      "logistics": 27000,
+      "ads": 33000,
+      "expenses": 129000,
+      "profit": 161000,
+      "margin": 0.2333
+    },
+    "after": {
+      "units": 5,
+      "revenue": 690000,
+      "cogs": 390000,
+      "commission": 69000,
+      "logistics": 27000,
+      "ads": 33000,
+      "expenses": 129000,
+      "profit": 171000,
+      "margin": 0.2478
+    },
+    "stock_before": 280000,
+    "stock_after": 380000,
+    "recosted_sales": [
+      {
+        "sale_id": 1,
+        "product_name": "Товар А",
+        "marketplace": "ozon",
+        "sold_on": "2026-12-05",
+        "cogs_before": 180000,
+        "cogs_after": 170000
+      }
+    ]
+  }
+}

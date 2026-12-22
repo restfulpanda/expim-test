@@ -1,0 +1,97 @@
+{
+  "runs": [
+    {
+      "marketplace": "ozon",
+      "received": 2,
+      "created": 0,
+      "updated": 0,
+      "unchanged": 2,
+      "control_total": 540000,
+      "loaded_total": 540000,
+      "complete": true
+    },
+    {
+      "marketplace": "wb",
+      "received": 2,
+      "created": 1,
+      "updated": 1,
+      "unchanged": 0,
+      "control_total": 275000,
+      "loaded_total": 275000,
+      "complete": true
+    }
+  ],
+  "changes": [
+    {
+      "action": "updated",
+      "sale_id": 2,
+      "external_id": "WB-S-1",
+      "marketplace": "wb",
+      "product_name": "Товар А",
+      "fields": [
+        {
+          "name": "sold_on",
+          "before": "2026-12-06",
+          "after": "2026-12-04"
+        },
+        {
+          "name": "commission",
+          "before": 15000,
+          "after": 18000
+        }
+      ]
+    },
+    {
+      "action": "created",
+      "sale_id": 4,
+      "external_id": "WB-S-2",
+      "marketplace": "wb",
+      "product_name": "Товар Б",
+      "fields": []
+    }
+  ],
+  "impact": {
+    "before": {
+      "units": 5,
+      "revenue": 690000,
+      "cogs": 400000,
+      "commission": 69000,
+      "logistics": 27000,
+      "ads": 33000,
+      "expenses": 129000,
+      "profit": 161000,
+      "margin": 0.2333
+    },
+    "after": {
+      "units": 6,
+      "revenue": 815000,
+      "cogs": 460000,
+      "commission": 84500,
+      "logistics": 33000,
+      "ads": 37000,
+      "expenses": 154500,
+      "profit": 200500,
+      "margin": 0.246
+    },
+    "stock_before": 280000,
+    "stock_after": 220000,
+    "recosted_sales": [
+      {
+        "sale_id": 1,
+        "product_name": "Товар А",
+        "marketplace": "ozon",
+        "sold_on": "2026-12-05",
+        "cogs_before": 180000,
+        "cogs_after": 200000
+      },
+      {
+        "sale_id": 2,
+        "product_name": "Товар А",
+        "marketplace": "wb",
+        "sold_on": "2026-12-04",
+        "cogs_before": 100000,
+        "cogs_after": 80000
+      }
+    ]
+  }
+}

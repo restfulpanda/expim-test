@@ -1,0 +1,26 @@
+{
+  "marketplaces": [
+    { "code": "ozon", "name": "Ozon" },
+    { "code": "wb", "name": "Wildberries" }
+  ],
+  "products": [
+    { "id": 1, "sku": "A", "name": "Товар А" },
+    { "id": 2, "sku": "B", "name": "Товар Б" }
+  ],
+  "listings": [
+    { "product_id": 1, "marketplace": "ozon", "external_id": "OZ-100001" },
+    { "product_id": 1, "marketplace": "wb", "external_id": "WB-200001" },
+    { "product_id": 2, "marketplace": "ozon", "external_id": "OZ-100002" },
+    { "product_id": 2, "marketplace": "wb", "external_id": "WB-200002" }
+  ],
+  "receipts": [
+    { "id": 1, "product_id": 1, "received_on": "2026-12-01", "qty": 1, "unit_cost": 80000 },
+    { "id": 2, "product_id": 1, "received_on": "2026-12-03", "qty": 3, "unit_cost": 100000 },
+    { "id": 3, "product_id": 2, "received_on": "2026-12-04", "qty": 5, "unit_cost": 60000 }
+  ],
+  "sales": [
+    { "id": 1, "product_id": 1, "marketplace": "ozon", "sold_on": "2026-12-05", "qty": 2, "unit_price": 150000, "external_id": "OZ-S-1", "commission": 30000, "logistics": 10000, "ads": 15000 },
+    { "id": 2, "product_id": 1, "marketplace": "wb", "sold_on": "2026-12-06", "qty": 1, "unit_price": 150000, "external_id": "WB-S-1", "commission": 15000, "logistics": 5000, "ads": 10000 },
+    { "id": 3, "product_id": 2, "marketplace": "ozon", "sold_on": "2026-12-07", "qty": 2, "unit_price": 120000, "external_id": "OZ-S-2", "commission": 24000, "logistics": 12000, "ads": 8000 }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 3,
+    "product_id": 2,
+    "product_name": "Товар Б",
+    "received_on": "2026-12-04",
+    "qty": 5,
+    "unit_cost": 60000,
+    "cost": 300000,
+    "qty_left": 3
+  },
+  {
+    "id": 2,
+    "product_id": 1,
+    "product_name": "Товар А",
+    "received_on": "2026-12-03",
+    "qty": 3,
+    "unit_cost": 100000,
+    "cost": 300000,
+    "qty_left": 1
+  },
+  {
+    "id": 1,
+    "product_id": 1,
+    "product_name": "Товар А",
+    "received_on": "2026-12-01",
+    "qty": 1,
+    "unit_cost": 80000,
+    "cost": 80000,
+    "qty_left": 0
+  }
+]

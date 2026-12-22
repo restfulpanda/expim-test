@@ -1,0 +1,99 @@
+[
+  {
+    "id": 3,
+    "product_id": 2,
+    "product_name": "Товар Б",
+    "marketplace": "ozon",
+    "sold_on": "2026-12-07",
+    "unit_price": 120000,
+    "external_id": "OZ-S-2",
+    "corrected": false,
+    "metrics": {
+      "units": 2,
+      "revenue": 240000,
+      "cogs": 120000,
+      "commission": 24000,
+      "logistics": 12000,
+      "ads": 8000,
+      "expenses": 44000,
+      "profit": 76000,
+      "margin": 0.3167
+    },
+    "allocations": [
+      {
+        "receipt_id": 3,
+        "received_on": "2026-12-04",
+        "qty": 2,
+        "unit_cost": 60000,
+        "cost": 120000
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "product_id": 1,
+    "product_name": "Товар А",
+    "marketplace": "wb",
+    "sold_on": "2026-12-06",
+    "unit_price": 150000,
+    "external_id": "WB-S-1",
+    "corrected": false,
+    "metrics": {
+      "units": 1,
+      "revenue": 150000,
+      "cogs": 100000,
+      "commission": 15000,
+      "logistics": 5000,
+      "ads": 10000,
+      "expenses": 30000,
+      "profit": 20000,
+      "margin": 0.1333
+    },
+    "allocations": [
+      {
+        "receipt_id": 2,
+        "received_on": "2026-12-03",
+        "qty": 1,
+        "unit_cost": 100000,
+        "cost": 100000
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "product_id": 1,
+    "product_name": "Товар А",
+    "marketplace": "ozon",
+    "sold_on": "2026-12-05",
+    "unit_price": 150000,
+    "external_id": "OZ-S-1",
+    "corrected": false,
+    "metrics": {
+      "units": 2,
+      "revenue": 300000,
+      "cogs": 180000,
+      "commission": 30000,
+      "logistics": 10000,
+      "ads": 15000,
+      "expenses": 55000,
+      "profit": 65000,
+      "margin": 0.2167
+    },
+    "allocations": [
+      {
+        "receipt_id": 1,
+        "received_on": "2026-12-01",
+        "qty": 1,
+        "unit_cost": 80000,
+        "cost": 80000
+      },
+      {
+        "receipt_id": 2,
+        "received_on": "2026-12-03",
+        "qty": 1,
+        "unit_cost": 100000,
+        "cost": 100000
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-12-07",
+  "qty": 4,
+  "value": 280000,
+  "products": [
+    {
+      "product_id": 1,
+      "product_name": "Товар А",
+      "qty": 1,
+      "value": 100000,
+      "lots": [
+        {
+          "receipt_id": 2,
+          "received_on": "2026-12-03",
+          "qty_received": 3,
+          "qty_left": 1,
+          "unit_cost": 100000,
+          "value": 100000
+        }
+      ]
+    },
+    {
+      "product_id": 2,
+      "product_name": "Товар Б",
+      "qty": 3,
+      "value": 180000,
+      "lots": [
+        {
+          "receipt_id": 3,
+          "received_on": "2026-12-04",
+          "qty_received": 5,
+          "qty_left": 3,
+          "unit_cost": 60000,
+          "value": 180000
+        }
+      ]
+    }
+  ]
+}

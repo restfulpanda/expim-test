@@ -1,0 +1,7 @@
+{
+  "data": [
+    { "srid": "WB-S-1", "saleDt": "2026-12-04", "nmId": "WB-200001", "quantity": 1, "retailPrice": 1500, "commissionRub": 180, "deliveryRub": 50, "advertRub": 100 },
+    { "srid": "WB-S-2", "saleDt": "2026-12-08", "nmId": "WB-200002", "quantity": 1, "retailPrice": 1250, "commissionRub": 125, "deliveryRub": 60, "advertRub": 40 }
+  ],
+  "totalRetail": 2750
+}
