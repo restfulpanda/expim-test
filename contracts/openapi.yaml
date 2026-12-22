@@ -240,11 +240,8 @@ components:
         margin: { $ref: "#/components/schemas/Margin" }
     Summary:
       type: object
-      required: [data_modified, period, totals, stock, by_product, by_marketplace, by_product_marketplace, by_day, reconciliation]
+      required: [period, totals, stock, by_product, by_marketplace, by_product_marketplace, by_day, reconciliation]
       properties:
-        data_modified:
-          type: boolean
-          description: В базе есть операции сверх демоданных или исправленные операции
         period:
           type: object
           required: [from, to]
