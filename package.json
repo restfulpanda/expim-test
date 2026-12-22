@@ -1,0 +1,10 @@
+{
+  "name": "expim",
+  "private": true,
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "npm --prefix frontend ci && npm --prefix frontend run build && uv --directory backend run --no-dev uvicorn app.main:app --port 8000",
+    "dev:api": "uv --directory backend run uvicorn app.main:app --reload --port 8000",
+    "dev:web": "npm --prefix frontend run dev"
+  }
+}
