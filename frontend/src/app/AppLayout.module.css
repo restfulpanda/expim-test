@@ -1,0 +1,34 @@
+.layout {
+  min-height: 100vh;
+}
+
+.header {
+  background: var(--ant-color-bg-container);
+  border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header .wrap {
+  padding-block: 8px;
+}
+
+.nav :global(.ant-menu) {
+  border-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    padding: 16px;
+  }
+
+  .nav :global(.ant-menu-item) {
+    padding-inline: 10px;
+  }
+}

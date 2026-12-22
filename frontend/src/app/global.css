@@ -1,0 +1,21 @@
+/* Drawer и Modal рисуются вне Layout, поэтому ровные цифры задаются на body. */
+body {
+  margin: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (max-width: 767px) {
+  .ant-btn {
+    min-height: 44px;
+  }
+
+  /* Два месяца календаря не помещаются рядом на телефоне. */
+  .ant-picker-panels {
+    flex-direction: column;
+  }
+
+  .ant-picker-dropdown {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+}

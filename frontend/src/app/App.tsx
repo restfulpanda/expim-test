@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ConfigProvider } from "antd";
+import { App as AntApp, ConfigProvider } from "antd";
 import ruRU from "antd/locale/ru_RU";
 import "dayjs/locale/ru";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
@@ -9,9 +9,13 @@ import { StockPage } from "@/pages/stock/StockPage";
 import { SummaryPage } from "@/pages/summary/SummaryPage";
 
 import { AppLayout } from "./AppLayout";
+import "./global.css";
 import { theme } from "./theme";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  // Сервер локальный: ошибку показываем сразу, повтор — кнопкой на экране.
+  defaultOptions: { queries: { retry: false } },
+});
 
 const router = createBrowserRouter([
   {
@@ -29,7 +33,9 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ConfigProvider locale={ruRU} theme={theme}>
-        <RouterProvider router={router} />
+        <AntApp>
+          <RouterProvider router={router} />
+        </AntApp>
       </ConfigProvider>
     </QueryClientProvider>
   );
