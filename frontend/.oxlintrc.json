@@ -1,0 +1,95 @@
+{
+  "overrides": [
+    {
+      "files": [
+        "src/shared/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "shared не знает о верхних слоях"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/**",
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "Фича зависит только от shared; фичи объединяет страница"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/pages/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/pages/**",
+                  "@/app/**"
+                ],
+                "message": "Страница собирается из features и shared"
+              },
+              {
+                "group": [
+                  "@/features/*/*"
+                ],
+                "message": "Импортируйте фичу через её index.ts"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/app/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/features/*/*"
+                ],
+                "message": "Импортируйте фичу через её index.ts"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

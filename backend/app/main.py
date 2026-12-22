@@ -1,50 +1,28 @@
-from collections.abc import Iterator
+"""Точка сборки: единственное место, где встречаются все слои."""
+
 from contextlib import asynccontextmanager
-from sqlite3 import Connection
-from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI
 
-from app import db
-
-DIST = db.ROOT / "frontend" / "dist"
-
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    db.ensure_db()
-    yield
+from app.api import frontend
+from app.api.routes import health, products
+from app.core.config import Settings, get_settings
+from app.core.log import setup_logging
+from app.infrastructure.sqlite.database import ensure_db
 
 
-app = FastAPI(title="EXPIM — управленческая аналитика", lifespan=lifespan)
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+    setup_logging(settings.log)
 
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        ensure_db(settings.db_path, settings.contracts_dir)
+        yield
 
-def get_conn() -> Iterator[Connection]:
-    conn = db.connect()
-    try:
-        yield conn
-    finally:
-        conn.close()
-
-
-Conn = Annotated[Connection, Depends(get_conn)]
-
-
-@app.get("/api/health")
-def health(conn: Conn) -> dict[str, str]:
-    conn.execute("SELECT 1 FROM products LIMIT 1").fetchone()
-    return {"status": "ok"}
-
-
-# Маршруты API подключаются выше: обработчик ниже перехватывает все остальные адреса.
-@app.get("/{path:path}", include_in_schema=False)
-def frontend(path: str) -> FileResponse:
-    if path == "api" or path.startswith("api/"):
-        raise HTTPException(404, "Такого адреса API нет")
-    file = (DIST / path).resolve()
-    if file.is_relative_to(DIST) and file.is_file():
-        return FileResponse(file)
-    if not (DIST / "index.html").is_file():
-        raise HTTPException(404, "Интерфейс не собран: запустите npm start из корня проекта")
-    return FileResponse(DIST / "index.html")
+    app = FastAPI(title="EXPIM — управленческая аналитика", lifespan=lifespan)
+    app.state.settings = settings
+    for module in (health, products):
+        app.include_router(module.router, prefix="/api")
+    app.include_router(frontend.router)  # последним: перехватывает все остальные адреса
+    return app

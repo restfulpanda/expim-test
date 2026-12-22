@@ -1,29 +1,38 @@
 """Подключение к SQLite и создание базы из contracts/."""
 
 import json
-import os
+import logging
 import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-CONTRACTS = ROOT / "contracts"
+logger = logging.getLogger(__name__)
+
 EXPENSE_KINDS = ("commission", "logistics", "ads")
 
 
-def db_path() -> Path:
-    return Path(os.environ.get("EXPIM_DB") or ROOT / "backend" / "data" / "expim.db")
-
-
-def connect(path: Path | None = None) -> sqlite3.Connection:
+def connect(path: Path) -> sqlite3.Connection:
     # FastAPI может открыть и закрыть соединение в разных потоках одного запроса.
-    conn = sqlite3.connect(path or db_path(), isolation_level=None, check_same_thread=False)
+    conn = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
-def ensure_db() -> None:
-    path = db_path()
+@contextmanager
+def transaction(conn: sqlite3.Connection) -> Iterator[None]:
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield
+        conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
+
+
+def ensure_db(path: Path, contracts_dir: Path) -> None:
     if path.exists():
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -32,18 +41,18 @@ def ensure_db() -> None:
     draft.unlink(missing_ok=True)
     conn = connect(draft)
     try:
-        conn.executescript((CONTRACTS / "schema.sql").read_text(encoding="utf-8"))
-        conn.execute("BEGIN IMMEDIATE")
-        seed(conn)
-        conn.execute("COMMIT")
+        conn.executescript((contracts_dir / "schema.sql").read_text(encoding="utf-8"))
+        with transaction(conn):
+            seed(conn, contracts_dir)
     finally:
         conn.close()
     draft.replace(path)
+    logger.info("Создана база с демоданными: %s", path)
 
 
-def seed(conn: sqlite3.Connection) -> None:
+def seed(conn: sqlite3.Connection, contracts_dir: Path) -> None:
     """Записывает факты из ТЗ. Транзакцией управляет вызывающий код."""
-    data = json.loads((CONTRACTS / "demo" / "seed.json").read_text(encoding="utf-8"))
+    data = json.loads((contracts_dir / "demo" / "seed.json").read_text(encoding="utf-8"))
     for table in ("marketplaces", "products", "listings", "receipts"):
         for row in data[table]:
             _insert(conn, table, row)
