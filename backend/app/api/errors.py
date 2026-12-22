@@ -84,7 +84,10 @@ def add_error_handlers(app: FastAPI) -> None:
     # Не exception_handler(Exception): Starlette пробрасывает ошибку дальше, и uvicorn
     # записал бы её второй раз.
     @app.middleware("http")
-    async def unexpected_error(request: Request, call_next):
+    async def guard(request: Request, call_next):
+        # Чужая страница в браузере могла бы отправить POST на localhost и стереть данные.
+        if request.method != "GET" and request.headers.get("sec-fetch-site") == "cross-site":
+            return error_response(403, "validation_error", "Запрос с чужого сайта отклонён.")
         try:
             return await call_next(request)
         except Exception:

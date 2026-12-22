@@ -81,7 +81,7 @@ def _load(
             SaleChange(action, sale_id, row.external_id, report.marketplace, product.name, fields)
         )
         events.append((row.external_id, row.raw))
-        touched.add(product.id)
+        touched.add(old.product_id if old else product.id)
 
     created = sum(c.action == "created" for c in changes)
     run = SyncRun(
